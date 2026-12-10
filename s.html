@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANTA</title>
+<style>
+body{margin:0;background:#0D0D0D;color:#F5F0E1;font:16px/1.6 system-ui,sans-serif;text-align:center}
+main{max-width:420px;margin:0 auto;padding:64px 20px}
+h1{color:#D4AF37;letter-spacing:4px;font-size:40px;margin:0 0 8px}
+a.btn{display:block;margin:14px 0;padding:14px;border-radius:12px;background:#D4AF37;color:#000;font-weight:700;text-decoration:none}
+a.alt{background:#1A1A1A;color:#D4AF37;border:1px solid #D4AF37}
+.m{color:#A89F8A;font-size:14px}
+</style></head><body><main>
+<h1>ANTA</h1>
+<p>Crée, publie et gagne en FCFA.</p>
+<a class="btn" id="open" href="#">Ouvrir dans ANTA</a>
+<a class="btn alt" id="dl" href="#">Télécharger ANTA</a>
+<p class="m">Si ANTA est installée, elle s'ouvre toute seule.</p>
+</main>
+<script>
+// Lien de téléchargement de l'application (à remplacer par le lien Play Store / APK)
+var DOWNLOAD_URL = '';
+var q = new URLSearchParams(location.search);
+var u = (q.get('u') || '').replace(/[^a-zA-Z0-9-]/g, '');
+var path = u ? 'user/' + u : '';
+var deep = 'anta://' + path;
+var intent = 'intent://' + path + '#Intent;scheme=anta;package=com.cheickinatraore.anta;end';
+var isAndroid = /android/i.test(navigator.userAgent);
+var o = document.getElementById('open');
+o.href = isAndroid ? intent : deep;
+var d = document.getElementById('dl');
+if (DOWNLOAD_URL) d.href = DOWNLOAD_URL; else d.style.display = 'none';
+if (isAndroid) setTimeout(function () { location.href = intent; }, 400);
+</script></body></html>
